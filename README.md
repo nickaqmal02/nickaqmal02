@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+2%2C000+self-labelled+Malay+messages;Benchmarked+4+transformers+%E2%80%94+and+published+the+losses;Shipped+a+RAG+%2B+agent+platform+for+real+therapy+centres;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 2,000 self-labelled Malay messages · Benchmarked 4 transformers and published the losses · Shipped a RAG + agent platform for real therapy centres · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+1%2C104+unique+labelled+Malay+messages;Found+a+60%25+test+leak%2C+fixed+it%2C+re-ran+4+transformers;Shipped+a+RAG+%2B+agent+platform+for+real+therapy+centres;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 1,104 unique labelled Malay messages · Found a 60% test leak, fixed it, re-ran 4 transformers · Shipped a RAG + agent platform for real therapy centres · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
 </p>
 
 ### Final-year Computer Science @ UPNM · applied NLP & ML · backend engineering
@@ -22,8 +22,8 @@ Email: **nikabdulaqmal@gmail.com** ·
 
 <table align="center">
   <tr>
-    <td align="center" width="20%"><b>0.933</b><br>negative recall</td>
-    <td align="center" width="20%"><b>2,000</b><br>hand-labelled msgs</td>
+    <td align="center" width="20%"><b>0.886</b><br>negative recall</td>
+    <td align="center" width="20%"><b>1,104</b><br>unique labelled msgs</td>
     <td align="center" width="20%"><b>4</b><br>models benchmarked</td>
     <td align="center" width="20%"><b>1,400+</b><br>journal lines</td>
     <td align="center" width="20%"><b>3.79</b><br>CGPA · Dean's List</td>
@@ -42,7 +42,7 @@ Email: **nikabdulaqmal@gmail.com** ·
 
 ## ⚙️ How I work
 
-- **Measure before believing.** Every model choice gets a held-out benchmark — including the ones that prove me wrong ([mBERT beat my pick](#-model-evaluation--xlm-r-vs-mbert-vs-indobert-vs-distilbert)).
+- **Measure before believing.** Every model choice gets a held-out benchmark — including the ones that prove me wrong ([my first results were inflated by a data leak](#-model-evaluation--xlm-r-vs-mbert-vs-indobert-vs-distilbert)).
 - **The LLM proposes, code verifies.** Agents never commit an action (a booking, a tool call) until deterministic Python has checked it.
 - **Privacy is a pipeline stage, not a policy.** PII is stripped before any text reaches a model.
 - **Online and offline paths.** Every stage of my voice agent has a local fallback, so it degrades instead of dying.
@@ -68,7 +68,7 @@ Email: **nikabdulaqmal@gmail.com** ·
 
 Clinical platform for autism therapy centres: imports WhatsApp exports, links messages to clients, and turns them into sentiment, topics, and grounded answers.
 
-- **Sentiment** — XLM-RoBERTa fine-tuned on 2,000 self-labelled Malay / code-switched therapy messages.
+- **Sentiment** — XLM-RoBERTa fine-tuned on Malay / code-switched therapy messages (1,104 unique after de-duplication).
 - **Topics** — BERTopic (UMAP → HDBSCAN → c-TF-IDF) with Sastrawi stemming, resolving to 5 supervisor-confirmed themes across 266 analysed messages.
 - **RAG assistant** — multilingual MiniLM → ChromaDB → cross-encoder rerank (retrieve 20, answer from 5) over clinic treatment documents.
 - **Booking agent** — LangChain + GLM-5.3 with Redis memory; the LLM proposes, Python verifies availability, only then is it confirmed.
@@ -82,19 +82,19 @@ Clinical platform for autism therapy centres: imports WhatsApp exports, links me
 ### 📊 Model evaluation — XLM-R vs mBERT vs IndoBERT vs DistilBERT
 `PyTorch` · `Hugging Face` · `Quarto` · `Jupyter`
 
-My project shipped XLM-R because "it handles Malay natively." That is a hypothesis, so I tested it on the same 432-message held-out split.
+My project shipped XLM-R because "it handles Malay natively." That is a hypothesis, so I tested it on 221 held-out messages, after removing duplicates that had put 60% of the old test texts into training.
 
 | Model | Accuracy | Macro-F1 | Negative recall | Params |
 |---|---|---|---|---|
-| **mBERT** | **0.882** | **0.881** | 0.919 | 178M |
-| **XLM-R** | 0.863 | 0.862 | **0.933** | 278M |
-| IndoBERT | 0.509 | 0.046 | 0.899 | 124M |
-| DistilBERT | 0.345 | 0.171 | 1.000 | 135M |
+| **XLM-R** | **0.824** | **0.773** | **0.886** | 278M |
+| IndoBERT | 0.824 | 0.748 | 0.818 | 124M |
+| mBERT | 0.765 | 0.670 | 0.773 | 178M |
+| DistilBERT | 0.751 | 0.668 | 0.705 | 135M |
 
-- The hypothesis lost: mBERT also won on rojak (**0.951 vs 0.926**) and pure Malay (**0.923 vs 0.863**).
-- The decision held anyway: in a therapy context the expensive error is missing distress, so XLM-R's negative recall won the requirement — documented as a trade-off, not hidden.
-- Two baselines collapsed and are reported as-is.
-- Topic modelling defended architecturally (no labels): 42% multi-topic rate, NPMI c_v coherence −0.753, honestly interpreted for 3-token documents.
+- The leak mattered: an earlier split had mBERT ahead, and that result did not survive de-duplication.
+- XLM-R's lead on negative recall over IndoBERT is 39 vs 36 of 44 messages, so it is small and could be chance.
+- Code-switched (rojak) messages are harder: XLM-R scores **0.769** on them (39 messages) vs **0.835** on Malay-only.
+- Topics, on 120 test messages with one rater: keywords + BERTopic 65% accurate, a local LLM 79%.
 
 [**Repository →**](https://github.com/nickaqmal02/MatrixEvaluationModel)
 
