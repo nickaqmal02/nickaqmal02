@@ -27,15 +27,15 @@ Email: **nikabdulaqmal@gmail.com** ·
     <td align="center" width="20%"><b>1,104</b><br>unique labelled msgs</td>
     <td align="center" width="20%"><b>70</b><br>published experiments</td>
     <td align="center" width="20%"><b>1,400+</b><br>journal lines</td>
-    <td align="center" width="20%"><b>3.79</b><br>CGPA · Dean's List</td>
+    <td align="center" width="20%"><b>3.78</b><br>CGPA · Dean's List</td>
   </tr>
 </table>
 
 <details>
-<summary><b>Résumé preview</b> (pages loop every 6s)</summary>
+<summary><b>Résumé preview</b></summary>
 <br>
 
-![Résumé preview — pages loop every 6s](nik_resume_preview.gif)
+![Résumé preview](nik_resume_preview.gif)
 
 </details>
 
@@ -206,7 +206,7 @@ Personal retrieval-augmented agent with a real TUI: ingest PDFs, semantic search
 
 | | |
 |---|---|
-| **B.Sc. Computer Science (Honours)** | National Defence University of Malaysia (UPNM) · CGPA **3.79** |
+| **B.Sc. Computer Science (Honours)** | National Defence University of Malaysia (UPNM) · CGPA **3.78** |
 | **STPM** | Science stream · 3.92 |
 | **Awards** | Dean's List · First Class Award, UPNM |
 | **Certifications** | MATLAB Fundamentals & Machine Learning · Django & REST APIs · Full-stack (Tailwind, JS, PostgreSQL) |
