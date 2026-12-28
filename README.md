@@ -11,20 +11,21 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+1%2C104+unique+labelled+Malay+messages;Found+a+60%25+test+leak%2C+fixed+it%2C+re-ran+4+transformers;Shipped+a+RAG+%2B+agent+platform+for+real+therapy+centres;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 1,104 unique labelled Malay messages · Found a 60% test leak, fixed it, re-ran 4 transformers · Shipped a RAG + agent platform for real therapy centres · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+1%2C104+unique+labelled+Malay+messages;Found+a+60%25+test+leak%2C+fixed+it%2C+re-ran+4+transformers;Ran+17+experiments+on+my+own+RAG+chatbot;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 1,104 unique labelled Malay messages · Found a 60% test leak, fixed it, re-ran 4 transformers · Ran 17 experiments on my own RAG chatbot · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
 </p>
 
 ### Final-year Computer Science @ UPNM · applied NLP & ML · backend engineering
 
 I build models that survive evaluation and backends that people actually use.
 Email: **nikabdulaqmal@gmail.com** ·
+[🔬 Experiment notebooks](https://d2pa8p77v7bkd2.cloudfront.net/index.html) ·
 [📄 Résumé (PDF)](https://raw.githubusercontent.com/nickaqmal02/nickaqmal02/master/nik_resume.pdf)
 
 <table align="center">
   <tr>
     <td align="center" width="20%"><b>0.886</b><br>negative recall</td>
     <td align="center" width="20%"><b>1,104</b><br>unique labelled msgs</td>
-    <td align="center" width="20%"><b>4</b><br>models benchmarked</td>
+    <td align="center" width="20%"><b>70</b><br>published experiments</td>
     <td align="center" width="20%"><b>1,400+</b><br>journal lines</td>
     <td align="center" width="20%"><b>3.79</b><br>CGPA · Dean's List</td>
   </tr>
@@ -50,6 +51,27 @@ Email: **nikabdulaqmal@gmail.com** ·
 - **Infrastructure is written down.** Kubernetes manifests and a rebuild runbook live next to the code, so an idle cluster gets deleted instead of billing overnight.
 - **Automate the boring parts.** This profile card rebuilds itself nightly from the GitHub API via Actions.
 
+## 🔬 How I run an experiment
+
+My experiments go into public notebooks, including the results that went against me: **70 experiments across 6 projects**.
+
+1. **Ask one question.** Each experiment has a plain question as its title, such as "Is the reranker worth keeping?"
+2. **Set the rule first.** For the main decisions, what counts as a pass is fixed before I see the result.
+3. **Change one thing at a time,** and keep a separate set of questions for the final test.
+4. **Test the scoring too.** I mix in items with known answers. When my own rating got only 9 of 18 of them right, I threw that rating away.
+5. **Write down the decision and its limits.** "No clear difference" is a result, and it usually means keeping the simpler option.
+
+| Notebook | Question it answers | Experiments |
+|---|---|---|
+| [**Sentiri RAG**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-rag/performance_study.html) | Can parents trust the chatbot's answers? | 17 |
+| [**Sentiri Models**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-models/performance_study.html) | Which models should read the messages? | 11 |
+| [**ApexAgent**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/performance_study.html) | Is the voice agent fast, accurate and safe? | 18 |
+| [**AeroCare**](https://d2pa8p77v7bkd2.cloudfront.net/performance_study.html) | Can an AI report be stopped from clearing an unsafe aircraft? | 14 |
+| [**KaizeClean**](https://d2pa8p77v7bkd2.cloudfront.net/kaizeclean/performance_study.html) | Can a model name a stain from a photo? | 6 |
+| [**KaizeNotch**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/performance_study.html) | Is it quick enough for daily use? | 4 |
+
+[**Browse all the notebooks →**](https://d2pa8p77v7bkd2.cloudfront.net/index.html)
+
 ## 🛠 Stack
 
 <p align="center">
@@ -70,12 +92,33 @@ Clinical platform for autism therapy centres: imports WhatsApp exports, links me
 
 - **Sentiment** — XLM-RoBERTa fine-tuned on Malay / code-switched therapy messages (1,104 unique after de-duplication).
 - **Topics** — BERTopic (UMAP → HDBSCAN → c-TF-IDF) with Sastrawi stemming, resolving to 5 supervisor-confirmed themes across 266 analysed messages.
-- **RAG assistant** — multilingual MiniLM → ChromaDB → cross-encoder rerank (retrieve 20, answer from 5) over clinic treatment documents.
+- **RAG assistant** — multilingual e5-base → ChromaDB → answer from the best 5 passages of the treatment documents. My own tests replaced the first embedding model and removed the reranker ([see below](#-rag-evaluation--can-parents-trust-the-chatbot)).
 - **Booking agent** — LangChain + GLM-5.3 with Redis memory; the LLM proposes, Python verifies availability, only then is it confirmed.
 - **Privacy** — a PII wall strips 54 client/therapist name tokens before any text reaches a model.
 - **Ops** — Celery Beat reminders, role-based dashboards (admin / therapist / doctor / client), DSM-5 specifier approval workflow.
 
-[**Repository →**](https://github.com/nickaqmal02/finalyearenginefulleffort)
+[**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri/system_design.html)
+
+---
+
+### 💬 RAG evaluation — can parents trust the chatbot?
+`Python` · `Jupyter` · `Quarto` · `Amazon Bedrock` · `Groq`
+
+Seventeen experiments on Sentiri's chatbot, from the search to the whole app. **The verdict: not on its own yet.**
+
+| What I tested | What I found | What I did |
+|---|---|---|
+| Embedding model | e5-base found the right text for 21 of 21 questions, and the app's model for 18 of 21 | Switched to e5-base |
+| Reranker | The one in the app cut the ranking score (MRR@5) from 0.92 to 0.56 | Removed it |
+| My own scoring | 34 of 34 answers looked faithful. Checked claim by claim, it was **at most 23 of 34** | Reported the lower number |
+| AI judges | Caught all 34 planted errors, but also rejected 44% to 62% of the answers I had accepted | Didn't let them set the score |
+| Language model | Something unsupported in 19 of 30 answers with the old model, and 2 of 30 with the new one | Changed it in the new version |
+| Risky questions | Only 3 of 15 handled safely | Added a safety step, which then caught 40 of 40 new urgent messages |
+
+- **Limits:** there are only five short documents, and AI raters scored the newest results. A clinician still has to approve the safety texts, so the new version isn't live.
+- **AI help:** Claude helped with the design, code and writing, and drafted the questions and pass rules. The page says who rated what.
+
+[**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-rag/performance_study.html) · [**Final verdict →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-rag/performance_study.html#sec-verdict) · [**PDF →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-rag/sentiri-rag.pdf)
 
 ---
 
@@ -96,7 +139,7 @@ My project shipped XLM-R because "it handles Malay natively." That is a hypothes
 - Code-switched (rojak) messages are harder: XLM-R scores **0.769** on them (39 messages) vs **0.835** on Malay-only.
 - Topics, on 120 test messages with one rater: keywords + BERTopic 65% accurate, a local LLM 79%.
 
-[**Repository →**](https://github.com/nickaqmal02/MatrixEvaluationModel)
+[**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-models/performance_study.html) · [**Topic experiments →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-models/topic_optimisation.html) · [**PDF →**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-models/sentiri-models.pdf)
 
 ---
 
@@ -109,8 +152,9 @@ Jarvis, but local. Voice in → intent → tool execution → voice out, with an
 - **Fixed from the traces** — a speech pause after "and" split one command in two; unfinished commands are now held up to 2.5 s, with tests.
 - **Study notch** — a pomodoro tracker inside the MacBook notch: hover, pick a subject, focus timer with breaks, sessions logged to CSV. ~12 MB RAM idle.
 - **Cloud report** — the CSV becomes a health-app style dashboard on **S3 behind CloudFront**: private bucket via origin access control, a least-privilege IAM uploader (3 actions), cache invalidation, and automatic republishing from the app when a session ends.
+- **Still in progress** — in the later whole-agent test, 2 of 92 requests would still have run a wrong action. My limit is zero.
 
-[**Repository →**](https://github.com/nickaqmal02/ApexAgent) · [**Demo video →**](https://github.com/nickaqmal02/ApexAgent/blob/main/media/simpledemo.mp4)
+[**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/performance_study.html) · [**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/apexagentdesign.html)
 
 ---
 
@@ -120,8 +164,11 @@ Jarvis, but local. Voice in → intent → tool execution → voice out, with an
 Upload an aircraft maintenance log (Excel) and get an engineering summary plus an AI maintenance report.
 
 - **Analytics** — pandas compares each aircraft's latest readings with its previous 10 records (change % and trend direction).
-- **AI report** — Amazon Bedrock (Nova Pro, Converse API) reads the analytics alongside the aircraft maintenance manual and returns structured JSON to a React dashboard.
+- **AI report** — Amazon Bedrock (Nova 2 Lite, Converse API) reads the analytics alongside the aircraft maintenance manual and returns structured JSON to a React dashboard.
 - **Deployment** — multi-arch Docker images (amd64/arm64) in Amazon ECR, running on Amazon EKS behind public Network Load Balancers, with Kubernetes manifests and a rebuild runbook so the cluster can be deleted when idle.
+- **Safety check** — the AI alone cleared 4 of 5 unsafe aircraft, so plain code now checks the manual's limits and the stricter decision wins. In the last round, 0 of 60 unsafe aircraft were cleared. All the data is made up, so it isn't for real use.
+
+[**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/performance_study.html) · [**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/system_design.html)
 
 ---
 
@@ -178,8 +225,8 @@ Personal retrieval-augmented agent with a real TUI: ingest PDFs, semantic search
 
 ---
 
-> I'd rather understand a pipeline than copy one. The engineering journal for Sentiri is
-> [1,400+ lines of bugs, wrong hypotheses, and the reasoning that fixed them](https://github.com/nickaqmal02/finalyearenginefulleffort/blob/main/progress.md).
+> I'd rather understand a pipeline than copy one. My engineering journal for Sentiri has 1,400+ lines of
+> bugs, wrong hypotheses, and the reasoning that fixed them. The [notebooks](https://d2pa8p77v7bkd2.cloudfront.net/index.html) are the part you can read.
 
 <!--
   The card above is generated, not hand-edited:
