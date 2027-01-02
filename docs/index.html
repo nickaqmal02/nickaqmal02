@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nik's stack globe</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1117;color:#dbe6f0;font:15px/1.5 system-ui,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center}
+  h1{font-size:20px;margin:18px 16px 0}
+  p{margin:4px 16px;color:#8b98a5;text-align:center}
+  a{color:#58a6ff}
+  #globe{position:relative;flex:1;width:100%;min-height:340px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+  #globe.drag{cursor:grabbing}
+  svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#2f81f7;stroke-opacity:.28}
+  button{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
+  button img{width:100%;height:100%;pointer-events:none}
+  button.on,button:focus-visible{outline:2px solid #58a6ff;outline-offset:3px}
+  #info{box-sizing:border-box;width:min(560px,calc(100% - 24px));min-height:96px;margin:8px 0 14px;padding:12px 16px;border:1px solid #1e2a36;border-radius:12px;background:#0b0f14;text-align:center}
+  #info b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<h1>Nik's stack globe</h1>
+<p>Drag to spin. Hover or tap an icon to see where I used it. <a href="https://github.com/nickaqmal02">Back to GitHub</a></p>
+<div id="globe"><svg aria-hidden="true"><circle/><ellipse/><ellipse/></svg></div>
+<div id="info" aria-live="polite">Pick an icon.</div>
+<script>
+const SKILLS = [
+  ["py","Python","The main language of Sentiri, AwaseFin and the aircraft maintenance platform."],
+  ["pytorch","PyTorch","Fine-tuned XLM-R to read the feeling in parents' Malay and mixed-language messages."],
+  ["sklearn","scikit-learn","Used in Sentiri's topic modelling and model evaluation."],
+  ["matlab","MATLAB","Certified in MATLAB Fundamentals and Machine Learning."],
+  ["django","Django","Sentiri and SentiriLite, for autism therapy centres."],
+  ["fastapi","FastAPI","The backend of AwaseFin and the aircraft maintenance platform."],
+  ["laravel","Laravel","diet-optimizer, a constraint-based meal planner."],
+  ["postgres","PostgreSQL","Sentiri's database, and AwaseFin's matching rules in plain SQL."],
+  ["sqlite","SQLite","SentiriLite's database."],
+  ["redis","Redis","Memory for Sentiri's booking assistant."],
+  ["swift","Swift","ApexAgent, a macOS voice agent, and KaizeNotch for Mac."],
+  ["rust","Rust","KaizeNotch for Windows."],
+  ["tauri","Tauri","The app shell of KaizeNotch for Windows."],
+  ["js","JavaScript","KaizeNotch's interface and report pages."],
+  ["ts","TypeScript","AwaseFin's web page."],
+  ["react","React","The web pages of AwaseFin and the aircraft maintenance platform."],
+  ["tailwind","Tailwind CSS","Styling for web projects."],
+  ["aws","AWS","Bedrock for AI reports; Lambda, S3 and CloudFront for KaizeNotch sharing."],
+  ["dynamodb","DynamoDB","Data behind KaizeNotch's sharing service."],
+  ["docker","Docker","Images for the aircraft platform, and PostgreSQL for AwaseFin."],
+  ["kubernetes","Kubernetes","The aircraft maintenance platform ran on Amazon EKS."],
+  ["githubactions","GitHub Actions","KaizeNotch builds and releases, and this profile's nightly updates."],
+  ["neovim","Neovim","My editor."],
+  ["linux","Linux","Containers and servers."],
+  ["bash","Bash","Build and deploy scripts."],
+  ["git","Git","Version control for every project here."],
+  ["github","GitHub","Where the code, releases and workflows live."],
+  ["postman","Postman","Trying out APIs by hand."],
+];
+const box = document.getElementById("globe"), info = document.getElementById("info");
+const circle = box.querySelector("circle"), meridians = [...box.querySelectorAll("ellipse")];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let yaw = 0, pitch = -0.3, vx = 0, vy = 0, last = null, hover = false, picked = null;
+
+const items = SKILLS.map(([id, name, use], i) => {
+  const y = 1 - 2 * (i + 0.5) / SKILLS.length, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
+  const el = document.createElement("button");
+  el.type = "button";
+  el.setAttribute("aria-label", name);
+  el.innerHTML = `<img src="https://skillicons.dev/icons?i=${id}" alt="" draggable="false">`;
+  const show = () => {
+    picked?.classList.remove("on");
+    (picked = el).classList.add("on");
+    info.innerHTML = `<b>${name}</b>${use}`;
+  };
+  el.addEventListener("pointerenter", () => { if (!last) { hover = true; show(); } });
+  el.addEventListener("pointerleave", () => { hover = false; });
+  el.addEventListener("focus", show);
+  el.addEventListener("click", show);
+  box.appendChild(el);
+  return { el, x: r * Math.cos(a), y, z: r * Math.sin(a) };
+});
+
+box.addEventListener("pointerdown", e => { last = [e.clientX, e.clientY]; vx = vy = 0; box.classList.add("drag"); });
+addEventListener("pointermove", e => {
+  if (!last) return;
+  vx = (e.clientX - last[0]) * 0.006; vy = (e.clientY - last[1]) * 0.006;
+  yaw += vx; pitch -= vy; last = [e.clientX, e.clientY];
+});
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { last = null; box.classList.remove("drag"); });
+
+function frame() {
+  if (!last) {
+    const idle = still || hover || box.contains(document.activeElement) ? 0 : 0.003;
+    vx = hover ? 0 : vx * 0.94; vy = hover ? 0 : vy * 0.94;
+    yaw += vx + idle; pitch -= vy;
+  } else { vx *= 0.8; vy *= 0.8; }
+  const w = box.clientWidth, h = box.clientHeight, R = Math.max(60, Math.min(w, h) / 2 - 40);
+  for (const it of items) {
+    const x = it.x * Math.cos(yaw) + it.z * Math.sin(yaw), z0 = -it.x * Math.sin(yaw) + it.z * Math.cos(yaw);
+    const y = it.y * Math.cos(pitch) - z0 * Math.sin(pitch), z = it.y * Math.sin(pitch) + z0 * Math.cos(pitch);
+    it.el.style.transform = `translate(${w / 2 + R * x}px,${h / 2 + R * y}px) scale(${0.72 + 0.28 * z})`;
+    it.el.style.opacity = it.el === picked ? 1 : 0.35 + 0.65 * (z + 1) / 2;
+    it.el.style.zIndex = Math.round((z + 1) * 100);
+  }
+  for (const [el, rx] of [[circle, R], [meridians[0], R * Math.abs(Math.sin(yaw))], [meridians[1], R * Math.abs(Math.cos(yaw))]]) {
+    el.setAttribute("cx", w / 2); el.setAttribute("cy", h / 2);
+    if (el === circle) el.setAttribute("r", R); else { el.setAttribute("rx", rx); el.setAttribute("ry", R); }
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

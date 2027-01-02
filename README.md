@@ -78,7 +78,10 @@ My experiments go into public notebooks, including the results that went against
 <p align="center"><sub>Everything here is in something I've built. 🎧</sub></p>
 
 <p align="center">
-  <img src="skills_globe.svg" width="640" alt="A spinning globe of the tools I use: Python, PyTorch, Django, FastAPI, PostgreSQL, Swift, Rust, TypeScript, React, AWS, Docker, Kubernetes, Neovim and more.">
+  <a href="https://nickaqmal02.github.io/nickaqmal02/">
+    <img src="skills_globe.svg" width="640" alt="A spinning globe of the tools I use: Python, PyTorch, Django, FastAPI, PostgreSQL, Swift, Rust, TypeScript, React, AWS, Docker, Kubernetes, Neovim and more.">
+  </a><br>
+  <a href="https://nickaqmal02.github.io/nickaqmal02/"><b>🖱 Drag the globe and hover the icons →</b></a>
 </p>
 
 <details>
