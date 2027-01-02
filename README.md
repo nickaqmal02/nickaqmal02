@@ -195,7 +195,7 @@ A timer that lives in the MacBook notch, and in a small pill at the top of the s
 - **Measured** — moving the report to the background cut the freeze from about 240 ms to 33 ms with a long history.
 - **Android** — a beta, tested in the emulator and not yet on a real phone.
 
-[**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/system_design.html) · [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/performance_study.html) · [**Windows app →**](https://github.com/nickaqmal02/KaizeNotch) · [**Android beta →**](https://github.com/nickaqmal02/KaizeNotch-Android-Releases)
+[**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/system_design.html) · [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/performance_study.html) · [**Mac app →**](https://github.com/nickaqmal02/KaizeNotch-Mac) · [**Windows app →**](https://github.com/nickaqmal02/KaizeNotch) · [**Android beta →**](https://github.com/nickaqmal02/KaizeNotch-Android-Releases)
 
 ---
 
