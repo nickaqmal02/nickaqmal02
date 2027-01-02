@@ -75,10 +75,30 @@ My experiments go into public notebooks, including the results that went against
 
 ## 🛠 Stack
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,django,fastapi,postgres,redis,swift,aws,docker,kubernetes,js,react,tailwind,laravel,rust,linux,neovim,git,matlab&perline=9" alt="Python, PyTorch, Django, FastAPI, PostgreSQL, Redis, Swift, AWS, Docker, Kubernetes, JavaScript, React, Tailwind, Laravel, Rust, Linux, Neovim, Git, MATLAB">
-</p>
-<p align="center"><sub>plus Hugging Face Transformers · LangChain · ChromaDB · BERTopic · Celery · Ollama · Quarto · SwiftUI · AWS S3 / CloudFront / IAM · Amazon EKS / ECR / NLB · Amazon Bedrock · Docker Buildx (multi-arch)</sub></p>
+<p align="center"><sub>Everything here is in something I've built. 🎧</sub></p>
+
+<table align="center">
+  <tr>
+    <td><b>🧠 AI & data</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,matlab" height="40" alt="py, pytorch, sklearn, matlab"><br><sub>Transformers · LangChain · ChromaDB · BERTopic · Ollama · Amazon Bedrock</sub></td>
+  </tr>
+  <tr>
+    <td><b>⚙️ Backend</b></td>
+    <td><img src="https://skillicons.dev/icons?i=django,fastapi,laravel,postgres,sqlite,redis" height="40" alt="django, fastapi, laravel, postgres, sqlite, redis"><br><sub>Celery · REST APIs</sub></td>
+  </tr>
+  <tr>
+    <td><b>🎨 Apps & front end</b></td>
+    <td><img src="https://skillicons.dev/icons?i=swift,rust,tauri,js,ts,react,tailwind" height="40" alt="swift, rust, tauri, js, ts, react, tailwind"><br><sub>SwiftUI</sub></td>
+  </tr>
+  <tr>
+    <td><b>☁️ Cloud & DevOps</b></td>
+    <td><img src="https://skillicons.dev/icons?i=aws,dynamodb,docker,kubernetes,githubactions" height="40" alt="aws, dynamodb, docker, kubernetes, githubactions"><br><sub>Lambda · S3 · CloudFront · IAM · EKS · ECR</sub></td>
+  </tr>
+  <tr>
+    <td><b>🛠 Daily tools</b></td>
+    <td><img src="https://skillicons.dev/icons?i=neovim,linux,bash,git,github,postman" height="40" alt="neovim, linux, bash, git, github, postman"><br><sub>Quarto · Jupyter</sub></td>
+  </tr>
+</table>
 
 ---
 
