@@ -1,7 +1,7 @@
 <a href="https://github.com/nickaqmal02">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nickaqmal02/nickaqmal02/master/dark_mode.svg">
-    <img alt="Nik Abdul Aqmal — Computer Science @ UPNM. NeoFetch-style card with the Neovim logo, live GitHub stats, and current work: Sentiri (NLP for autism therapy centres), ApexAgent (macOS voice agent in Swift), and an XLM-R vs mBERT evaluation." src="https://raw.githubusercontent.com/nickaqmal02/nickaqmal02/master/light_mode.svg">
+    <img alt="Nik Abdul Aqmal — Computer Science @ UPNM. NeoFetch-style card with the Neovim logo, live GitHub stats, and current work: Sentiri (NLP for autism therapy centres), ApexAgent (macOS voice agent in Swift), and AwaseFin (bank reconciliation that never guesses)." src="https://raw.githubusercontent.com/nickaqmal02/nickaqmal02/master/light_mode.svg">
   </picture>
 </a>
 
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+1%2C104+unique+labelled+Malay+messages;Found+a+60%25+test+leak%2C+fixed+it%2C+re-ran+4+transformers;Ran+17+experiments+on+my+own+RAG+chatbot;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 1,104 unique labelled Malay messages · Found a 60% test leak, fixed it, re-ran 4 transformers · Ran 17 experiments on my own RAG chatbot · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=2F81F7&center=true&vCenter=true&width=720&lines=Fine-tuned+XLM-R+on+1%2C104+unique+labelled+Malay+messages;Found+a+60%25+test+leak%2C+fixed+it%2C+re-ran+4+transformers;Matched+473+of+474+payments+with+0+wrong+(made-up+data);Ran+17+experiments+on+my+own+RAG+chatbot;Built+a+local-first+macOS+voice+agent+in+pure+Swift;Took+my+agent+from+5%2F24+to+24%2F24+tasks+with+a+tool+loop" alt="Fine-tuned XLM-R on 1,104 unique labelled Malay messages · Found a 60% test leak, fixed it, re-ran 4 transformers · Matched 473 of 474 payments with 0 wrong on made-up data · Ran 17 experiments on my own RAG chatbot · Built a local-first macOS voice agent in pure Swift · Took my agent from 5/24 to 24/24 tasks with a tool loop">
 </p>
 
 ### Final-year Computer Science @ UPNM · applied NLP & ML · backend engineering
@@ -25,7 +25,7 @@ Email: **nikabdulaqmal@gmail.com** ·
   <tr>
     <td align="center" width="20%"><b>0.886</b><br>negative recall</td>
     <td align="center" width="20%"><b>1,104</b><br>unique labelled msgs</td>
-    <td align="center" width="20%"><b>70</b><br>published experiments</td>
+    <td align="center" width="20%"><b>77</b><br>published experiments</td>
     <td align="center" width="20%"><b>1,400+</b><br>journal lines</td>
     <td align="center" width="20%"><b>3.78</b><br>CGPA · Dean's List</td>
   </tr>
@@ -53,7 +53,7 @@ Email: **nikabdulaqmal@gmail.com** ·
 
 ## 🔬 How I run an experiment
 
-My experiments go into public notebooks, including the results that went against me: **70 experiments across 6 projects**.
+My experiments go into public notebooks, including the results that went against me: **77 experiments across 7 projects**.
 
 1. **Ask one question.** Each experiment has a plain question as its title, such as "Is the reranker worth keeping?"
 2. **Set the rule first.** For the main decisions, what counts as a pass is fixed before I see the result.
@@ -63,6 +63,7 @@ My experiments go into public notebooks, including the results that went against
 
 | Notebook | Question it answers | Experiments |
 |---|---|---|
+| [**AwaseFin**](https://d2pa8p77v7bkd2.cloudfront.net/awasefin/performance_study.html) | Can payments be matched to a bank statement without guessing? | 7 |
 | [**Sentiri RAG**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-rag/performance_study.html) | Can parents trust the chatbot's answers? | 17 |
 | [**Sentiri Models**](https://d2pa8p77v7bkd2.cloudfront.net/sentiri-models/performance_study.html) | Which models should read the messages? | 11 |
 | [**ApexAgent**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/performance_study.html) | Is the voice agent fast, accurate and safe? | 18 |
@@ -84,6 +85,22 @@ My experiments go into public notebooks, including the results that went against
 <img src="koi/koi.gif?v=5" width="800" alt="koi" align="center">
 
 ## 📌 Portfolio
+
+### 🧾 AwaseFin — bank reconciliation that never guesses
+`Python` · `FastAPI` · `PostgreSQL` · `SQL` · `React` · `TypeScript` · `Ollama` · `Docker`
+
+A company's payment records rarely look like its bank statement. AwaseFin matches the easy lines and **holds every doubtful one for a person, with a reason**.
+
+- **Four stages, cheapest first** — exact match, then dates and sums, then short company names, then a local LLM (gpt-oss:20b) only when a person asks.
+- **Code has the last word** — every suggestion must pass checks on amount, direction, date and single use. The AI alone made 5 wrong matches on 40 harder pairs, and 0 when a name check in code also had to agree.
+- **No double matching** — each decision is saved in one PostgreSQL transaction, and a unique rule stops a bank line from being used twice.
+- **Result** — on two made-up test sets, scored once after the rules were locked: **473 of 474** true pairs matched, **0 wrong**, 11.1% of lines held for a person.
+- **Limits:** all the data is made up, so real bank files will be harder. It runs on my Mac and has no login yet; the move to AWS is still a plan.
+- **AI help:** I wrote the first matching query and made the choices. Much of the other code was written with an AI assistant, then tested and scored.
+
+[**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/awasefin/system_design.html) · [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/awasefin/performance_study.html) · [**PDF →**](https://d2pa8p77v7bkd2.cloudfront.net/awasefin/awasefin.pdf)
+
+---
 
 ### 🧠 Sentiri — Autism therapy chat analyzer
 `Python` · `Django 6` · `PyTorch` · `PostgreSQL` · `ChromaDB` · `LangChain` · `Celery`
@@ -144,14 +161,12 @@ My project shipped XLM-R because "it handles Malay natively." That is a hypothes
 ---
 
 ### 🎙 ApexAgent — macOS voice agent in pure Swift
-`Swift` · `SwiftUI` · `DeepSeek` · `Ollama` · `Deepgram` · `AWS S3 / CloudFront / IAM`
+`Swift` · `SwiftUI` · `DeepSeek` · `Ollama` · `Deepgram`
 
 Jarvis, but local. Voice in → intent → tool execution → voice out, with an online *and* offline path at every stage: Deepgram / Apple Speech, DeepSeek API / local Qwen3 8B, Aura-2 / `AVSpeechSynthesizer`. No Xcode project — Swift Package Manager from the terminal.
 
 - **Agent loop** — the model picks one guarded tool per step, reads the result, and decides the next (max 5 steps, stuck detection). On a 12-task eval the single-call baseline finished **5/24 tasks (21/44 steps)** because replies promised steps that never ran; the loop finishes **24/24 (44/44)**, and wrong-tool calls fell from **4.8% to 0%**.
 - **Fixed from the traces** — a speech pause after "and" split one command in two; unfinished commands are now held up to 2.5 s, with tests.
-- **Study notch** — a pomodoro tracker inside the MacBook notch: hover, pick a subject, focus timer with breaks, sessions logged to CSV. ~12 MB RAM idle.
-- **Cloud report** — the CSV becomes a health-app style dashboard on **S3 behind CloudFront**: private bucket via origin access control, a least-privilege IAM uploader (3 actions), cache invalidation, and automatic republishing from the app when a session ends.
 - **Still in progress** — in the later whole-agent test, 2 of 92 requests would still have run a wrong action. My limit is zero.
 
 [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/performance_study.html) · [**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/apexagent/apexagentdesign.html)
@@ -169,6 +184,18 @@ Upload an aircraft maintenance log (Excel) and get an engineering summary plus a
 - **Safety check** — the AI alone cleared 4 of 5 unsafe aircraft, so plain code now checks the manual's limits and the stricter decision wins. In the last round, 0 of 60 unsafe aircraft were cleared. All the data is made up, so it isn't for real use.
 
 [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/performance_study.html) · [**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/system_design.html)
+
+---
+
+### ⏱ KaizeNotch — focus timer and habit tracker
+`Swift` · `Rust` · `Tauri` · `AWS Lambda / DynamoDB / S3 / CloudFront`
+
+A timer that lives in the MacBook notch, and in a small pill at the top of the screen on Windows. It works offline and keeps its data in plain files; sharing a report is optional and runs on AWS without servers.
+
+- **Measured** — moving the report to the background cut the freeze from about 240 ms to 33 ms with a long history.
+- **Android** — a beta, tested in the emulator and not yet on a real phone.
+
+[**System design →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/system_design.html) · [**Read the notebook →**](https://d2pa8p77v7bkd2.cloudfront.net/kaizenotch/performance_study.html) · [**Windows app →**](https://github.com/nickaqmal02/KaizeNotch) · [**Android beta →**](https://github.com/nickaqmal02/KaizeNotch-Android-Releases)
 
 ---
 

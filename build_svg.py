@@ -59,7 +59,7 @@ ROWS = [
 BUILDING = [
     ("Sentiri", "NLP for autism therapy centres"),
     ("ApexAgent", "macOS voice agent in Swift"),
-    ("Model eval", "XLM-R vs mBERT, losses too"),
+    ("AwaseFin", "payment matching, no guessing"),
 ]
 STATS = [
     ("Repos", "repo_data"),
