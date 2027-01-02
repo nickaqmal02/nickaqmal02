@@ -7,8 +7,8 @@ from pathlib import Path
 
 ICONS = ("py pytorch sklearn matlab django fastapi laravel postgres sqlite redis swift rust tauri js ts "
          "react tailwind aws dynamodb docker kubernetes githubactions neovim linux bash git github postman").split()
-W, H, CX, CY, R = 800, 520, 400, 260, 210
-ICON, STEPS, SECONDS, TILT = 48, 60, 30, math.radians(18)
+W, H, CX, CY, R = 800, 640, 400, 320, 260
+ICON, STEPS, SECONDS, TILT = 60, 60, 20, math.radians(18)
 
 
 def fetch(name):
@@ -49,9 +49,25 @@ lines += [f'<ellipse cx="{CX}" cy="{CY}" rx="{R * f}" ry="{R}"/>' for f in (0.35
 lines += [f'<ellipse cx="{CX}" cy="{CY + R * h * math.cos(TILT):.1f}" rx="{R * math.sqrt(1 - h * h):.1f}" '
           f'ry="{R * math.sqrt(1 - h * h) * math.sin(TILT):.1f}"/>' for h in (-0.6, 0, 0.6)]
 
+# Glow behind the globe, twinkling stars, and two comets circling it.
+glow = (f'<radialGradient id="glow"><stop offset="0" stop-color="#2f81f7" stop-opacity="0.30"/>'
+        f'<stop offset="1" stop-color="#2f81f7" stop-opacity="0"/></radialGradient>')
+sky = [f'<circle class="glow" cx="{CX}" cy="{CY}" r="{R + 50}" fill="url(#glow)"/>']
+for n in range(46):
+    sky.append(f'<circle class="star" cx="{(n * 173 + 37) % W}" cy="{(n * 97 + 53) % H}" r="{1 + n % 3 * 0.6}" '
+               f'fill="#58a6ff" style="animation-delay:-{n % 11 * 0.4:.1f}s"/>')
+comets = []
+for angle, colour, secs in ((-18, "#58a6ff", 7), (24, "#a371f7", 11)):
+    rx, ry = R + 45, R * 0.34
+    orbit = f"M{CX - rx},{CY}a{rx},{ry} 0 1,0 {2 * rx},0a{rx},{ry} 0 1,0 {-2 * rx},0"
+    comets.append(f'<g transform="rotate({angle} {CX} {CY})"><path d="{orbit}" fill="none" stroke="{colour}" stroke-opacity="0.22"/>'
+                  f'<circle class="comet" r="5" fill="{colour}"><animateMotion dur="{secs}s" repeatCount="indefinite" path="{orbit}"/></circle></g>')
+alive = (".glow{animation:glow 4s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}"
+         ".star{animation:star 4.4s ease-in-out infinite;opacity:.15}@keyframes star{50%{opacity:.9}}")
+
 Path("skills_globe.svg").write_text(
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-    f'<style>{"".join(css)}@media (prefers-reduced-motion:reduce){{use{{animation:none!important}}}}</style>'
-    f'<defs>{"".join(defs)}</defs>{"".join(back)}'
+    f'<style>{"".join(css)}{alive}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.comet{{display:none}}}}</style>'
+    f'<defs>{glow}{"".join(defs)}</defs>{"".join(sky)}{"".join(back)}'
     f'<g fill="none" stroke="#2f81f7" stroke-opacity="0.28" stroke-width="1.2">{"".join(lines)}</g>'
-    f'{"".join(front)}</svg>\n', encoding="utf-8")
+    f'{"".join(front)}{"".join(comets)}</svg>\n', encoding="utf-8")

@@ -13,9 +13,11 @@
   #globe{position:relative;flex:1;width:100%;min-height:340px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
   #globe.drag{cursor:grabbing}
   svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#2f81f7;stroke-opacity:.28}
-  button{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
-  button img{width:100%;height:100%;pointer-events:none}
-  button.on,button:focus-visible{outline:2px solid #58a6ff;outline-offset:3px}
+  button{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
+  button img{width:100%;height:100%;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1),filter .25s}
+  button.on img{transform:scale(1.35);filter:drop-shadow(0 0 14px #58a6ff)}
+  #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  button:focus-visible{outline:2px solid #58a6ff;outline-offset:3px}
   #info{box-sizing:border-box;width:min(560px,calc(100% - 24px));min-height:96px;margin:8px 0 14px;padding:12px 16px;border:1px solid #1e2a36;border-radius:12px;background:#0b0f14;text-align:center}
   #info b{display:block;font-size:17px}
 </style>
@@ -23,7 +25,7 @@
 <body>
 <h1>Nik's stack globe</h1>
 <p>Drag to spin. Hover or tap an icon to see where I used it. <a href="https://github.com/nickaqmal02">Back to GitHub</a></p>
-<div id="globe"><svg aria-hidden="true"><circle/><ellipse/><ellipse/></svg></div>
+<div id="globe"><canvas id="sky" aria-hidden="true"></canvas><svg aria-hidden="true"><circle/><ellipse/><ellipse/></svg></div>
 <div id="info" aria-live="polite">Pick an icon.</div>
 <script>
 const SKILLS = [
@@ -88,17 +90,39 @@ addEventListener("pointermove", e => {
 });
 for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { last = null; box.classList.remove("drag"); });
 
-function frame() {
+const sky = document.getElementById("sky"), ink = sky.getContext("2d");
+let grow = still ? 1 : 0.1;
+function dot(x, y, r, colour, alpha) {
+  ink.globalAlpha = alpha; ink.fillStyle = colour; ink.beginPath(); ink.arc(x, y, r, 0, 7); ink.fill();
+}
+function paint(w, h, R, t) {
+  if (sky.width !== w || sky.height !== h) { sky.width = w; sky.height = h; }
+  ink.clearRect(0, 0, w, h);
+  const halo = ink.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, R + 60);
+  halo.addColorStop(0, "rgba(47,129,247,.28)"); halo.addColorStop(1, "rgba(47,129,247,0)");
+  ink.globalAlpha = 1; ink.fillStyle = halo; ink.fillRect(0, 0, w, h);
+  if (still) return;
+  for (let n = 0; n < 90; n++)
+    dot((n * 173 + 37 + t * 0.004 * (1 + n % 3)) % w, (n * 97 + 53) % h, 0.6 + n % 3 * 0.6, "#58a6ff", 0.15 + 0.5 * Math.abs(Math.sin(t / 1100 + n)));
+  for (const [tilt, colour, speed] of [[-0.3, "#58a6ff", 0.0014], [0.42, "#a371f7", -0.0009]])
+    for (let k = 0; k < 18; k++) {
+      const a = t * speed - Math.sign(speed) * k * 0.05, x = Math.cos(a) * (R + 40), y = Math.sin(a) * R * 0.34;
+      dot(w / 2 + x * Math.cos(tilt) - y * Math.sin(tilt), h / 2 + x * Math.sin(tilt) + y * Math.cos(tilt), 4.5 * (1 - k / 20), colour, 1 - k / 18);
+    }
+}
+function frame(t = 0) {
   if (!last) {
-    const idle = still || hover || box.contains(document.activeElement) ? 0 : 0.003;
+    const idle = still || hover || box.contains(document.activeElement) ? 0 : 0.006;
     vx = hover ? 0 : vx * 0.94; vy = hover ? 0 : vy * 0.94;
     yaw += vx + idle; pitch -= vy;
   } else { vx *= 0.8; vy *= 0.8; }
-  const w = box.clientWidth, h = box.clientHeight, R = Math.max(60, Math.min(w, h) / 2 - 40);
+  const w = box.clientWidth, h = box.clientHeight, R = Math.max(60, Math.min(w, h) / 2 - 36) * grow * (still ? 1 : 1 + 0.025 * Math.sin(t / 900));
+  grow += (1 - grow) * 0.05;
+  paint(w, h, R, t);
   for (const it of items) {
     const x = it.x * Math.cos(yaw) + it.z * Math.sin(yaw), z0 = -it.x * Math.sin(yaw) + it.z * Math.cos(yaw);
     const y = it.y * Math.cos(pitch) - z0 * Math.sin(pitch), z = it.y * Math.sin(pitch) + z0 * Math.cos(pitch);
-    it.el.style.transform = `translate(${w / 2 + R * x}px,${h / 2 + R * y}px) scale(${0.72 + 0.28 * z})`;
+    it.el.style.transform = `translate(${w / 2 + R * x}px,${h / 2 + R * y}px) scale(${(0.72 + 0.34 * z) * Math.min(1, R / 240 + 0.25)})`;
     it.el.style.opacity = it.el === picked ? 1 : 0.35 + 0.65 * (z + 1) / 2;
     it.el.style.zIndex = Math.round((z + 1) * 100);
   }
